@@ -376,8 +376,8 @@ resize();setPar(true);fitBox(seamBox(S.seam));summary();tab('R');
 </script><div id="offst" style="position:fixed;right:8px;top:6px;z-index:20;font:600 11px Segoe UI,Arial;padding:3px 8px;border-radius:10px;background:#24384c;color:#8ea2b5;display:none"></div>
 <script>(function(){const b=document.getElementById('offst');function st(t,c){b.textContent=t;b.style.color=c;b.style.display='block'}
 function net(){if(!navigator.onLine)st('● Offline (data tersimpan)','#f2a33a')}
-window.addEventListener('offline',net);window.addEventListener('online',()=>st('✓ Siap offline','#3fb68b'));
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{st('✓ Siap offline','#3fb68b');net()}).catch(()=>{});});}
+window.addEventListener('offline',net);window.addEventListener('online',()=>caches.keys().then(ks=>ks.some(k=>k.indexOf('cq-')===0)?st('✓ Siap offline','#3fb68b'):b.style.display='none'));
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(function chk(n){return caches.keys().then(ks=>{if(ks.some(k=>k.indexOf('cq-')===0)){st('✓ Siap offline','#3fb68b');net()}else if((n|0)<10)setTimeout(()=>chk((n|0)+1),1500);else st('⚠ Data belum tersimpan offline','#e5534b')})}).catch(()=>{});});}
 else st('⚠ Mode offline tidak didukung browser ini','#e5534b');
 if(location.protocol==='file:')b.style.display='none';})();</script>
 </body></html>
