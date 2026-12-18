@@ -6,7 +6,7 @@
 :root{--bg:#0f1720;--pn:#16212d;--pn2:#1d2b3a;--ln:#2a3b4d;--tx:#e6edf3;--mu:#8ea2b5;--ac:#f2a33a;--ok:#3fb68b;--bad:#e5534b}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.4 "Segoe UI",Roboto,Arial,sans-serif}
 #app{display:grid;grid-template-columns:270px 1fr 320px;grid-template-rows:44px 1fr 230px;height:100vh}
-header{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 14px;background:#0b121a;border-bottom:1px solid var(--ln)}
+header{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 150px 0 14px;background:#0b121a;border-bottom:1px solid var(--ln)}
 header b{font-size:15px;letter-spacing:.3px}header span{color:var(--mu);font-size:12px}
 header .sp{flex:1}
 aside{background:var(--pn);overflow:auto;padding:10px 12px;border-right:1px solid var(--ln)}
@@ -48,7 +48,7 @@ hr{border:0;border-top:1px solid var(--ln);margin:12px 0}
 #map{touch-action:none}
 @media (max-width:820px){
  #app{display:flex;flex-direction:column;height:100vh;height:100dvh}
- header{flex:0 0 40px;padding:0 10px;gap:8px;order:0}header b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hdr,header .sp,header .sp+span{display:none}
+ header{flex:0 0 40px;padding:0 140px 0 10px;gap:8px;order:0}header b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hdr,header .sp,header .sp+span{display:none}
  #mapwrap{order:1;flex:1 1 auto;min-height:46vh}
  body:not([data-mt=map]) #mapwrap{flex:0 0 44vh;min-height:0}
  #mnav{order:2;display:flex;flex:0 0 52px;background:#0b121a;border-top:1px solid var(--ln)}
@@ -373,5 +373,11 @@ document.querySelectorAll('#mnav button').forEach(b=>b.onclick=()=>mtab(b.datase
 document.body.dataset.mt='map';
 window.addEventListener('resize',()=>{placeQuick();resize()});placeQuick();
 resize();setPar(true);fitBox(seamBox(S.seam));summary();tab('R');
-</script><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</script><div id="offst" style="position:fixed;right:8px;top:6px;z-index:20;font:600 11px Segoe UI,Arial;padding:3px 8px;border-radius:10px;background:#24384c;color:#8ea2b5;display:none"></div>
+<script>(function(){const b=document.getElementById('offst');function st(t,c){b.textContent=t;b.style.color=c;b.style.display='block'}
+function net(){if(!navigator.onLine)st('● Offline (data tersimpan)','#f2a33a')}
+window.addEventListener('offline',net);window.addEventListener('online',()=>st('✓ Siap offline','#3fb68b'));
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{st('✓ Siap offline','#3fb68b');net()}).catch(()=>{});});}
+else st('⚠ Mode offline tidak didukung browser ini','#e5534b');
+if(location.protocol==='file:')b.style.display='none';})();</script>
 </body></html>

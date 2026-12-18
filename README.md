@@ -7,4 +7,4 @@ Viewer kualitas batubara (Ash %, TM %, TS %, CV GAR) per seam (S25, S26, S26U, S
 
 ## Update data
 1. Ganti `index.html` dengan versi baru.
-2. Naikkan `VERSION` di `sw.js` (mis. `cq-2602-v2`) supaya HP mengambil versi baru.
+2. Naikkan `VERSION` di `sw.js` (mis. `cq-2602-v3`) supaya HP mengambil versi baru.
